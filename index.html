@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
 
 
   <meta charset="UTF-8">
@@ -352,7 +351,7 @@
   <div class="container">
     <h2>Get a Free Quote</h2>
     <p>Contact us today for a free, no-obligation quote for pest control services in Guelph.</p>
-    <form class="contact-form" name="contact" method="POST" action="/.netlify/functions/contact" enctype="multipart/form-data" data-netlify="true">
+    <form class="contact-form" name="contact" method="POST" action="/contact?submitted=1" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true">
       <input type="hidden" name="form-name" value="contact">
       <p hidden><label>Don't fill this out: <input name="bot-field"></label></p>
       <div class="form-row">
@@ -362,7 +361,7 @@
       <label>What do you need?
         <textarea name="message" rows="5" placeholder="Tell us about your project..."></textarea>
       </label>
-      <div class="h-captcha" data-sitekey="81ee7436-b904-4b56-b722-cc2c4470b040"></div>
+      <div data-netlify-recaptcha="true"></div>
       <label>Photos or Video (optional)</label><input type="file" name="photos" accept="image/*,video/*" multiple><button type="submit" class="btn-primary">Send My Request</button>
     </form>
   </div>
